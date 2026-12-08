@@ -15,10 +15,10 @@ jobs:
       WEBHOOK_SECRET: secreto-de-desarrollo
     steps:
       - name: Descargar la suite
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Descargar la API a probar
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: LOlaveRuiz/conciliador-pagos
           path: sut
@@ -27,7 +27,7 @@ jobs:
         working-directory: sut
         run: docker compose up -d --build
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -51,7 +51,7 @@ jobs:
 
       - name: Publicar reportes
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: reportes-qa
           path: reportes/
